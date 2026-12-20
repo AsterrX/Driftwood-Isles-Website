@@ -12,7 +12,7 @@ then open http://localhost:8000.
 
 ## Put it online (Cloudflare)
 
-It's a Cloudflare Worker that only serves static files (`wrangler.jsonc`).
+Live at https://driftwood-isles.asterx.workers.dev. It is a Cloudflare Worker: static files, plus a few lines in `worker/index.js` that answer video byte-range requests (Safari needs them).
 
 ```
 npx wrangler deploy
