@@ -44,7 +44,7 @@
         <a class="sign big" id="get" href="#download">Download free</a>
         <a class="sign big ghost left" href="#trailer">Watch trailer</a>
       </div>
-      <p class="small" id="for">v3.4.0 &middot; Windows &amp; Mac &middot; free, no ads</p>
+      <p class="small" id="for">v3.4.1 &middot; Windows &amp; Mac &middot; free, no ads</p>
     </div>
     <div class="hero-phone" aria-hidden="true">
       <div class="phone tilt">
@@ -185,9 +185,9 @@
     <img class="lineup" src="img/bodies.png" alt="Nine anglers in different body types" loading="lazy">
     <h2>Set sail</h2>
     <div class="signs">
-      <a class="sign" data-os="win" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.4.0/DriftwoodIsles-3.4.0-Windows-Setup.exe">Windows</a>
-      <a class="sign left" data-os="mac" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.4.0/DriftwoodIsles-3.4.0-Mac-AppleSilicon.dmg">Mac <small>M chip</small></a>
-      <a class="sign" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.4.0/DriftwoodIsles-3.4.0-Mac-Intel.dmg">Mac <small>Intel</small></a>
+      <a class="sign" data-os="win" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.4.1/DriftwoodIsles-3.4.1-Windows-Setup.exe">Windows</a>
+      <a class="sign left" data-os="mac" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.4.1/DriftwoodIsles-3.4.1-Mac-AppleSilicon.dmg">Mac <small>M chip</small></a>
+      <a class="sign" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.4.1/DriftwoodIsles-3.4.1-Mac-Intel.dmg">Mac <small>Intel</small></a>
     </div>
     <p class="note">Free. Windows 10+ or macOS 14+. From 3.4 on, the game updates itself. <a href="https://github.com/AsterrX/Driftwood-Isles/releases">All versions</a></p>
   </section>
@@ -203,7 +203,7 @@
   const ua = navigator.userAgent, get = document.getElementById("get"), say = document.getElementById("for");
   const pick = (os, label) => { const a = document.querySelector(`[data-os="${os}"]`); get.href = a.href; get.textContent = "Download for " + label; a.classList.add("yours"); };
   if (/Windows/.test(ua)) pick("win", "Windows");
-  else if (/Macintosh/.test(ua)) { pick("mac", "Mac"); say.innerHTML = 'v3.4.0 &middot; free, no ads &middot; <a href="#download">Older Intel Mac?</a>'; }
+  else if (/Macintosh/.test(ua)) { pick("mac", "Mac"); say.innerHTML = 'v3.4.1 &middot; free, no ads &middot; <a href="#download">Older Intel Mac?</a>'; }
   // Links above are a fallback; the newest release on GitHub wins when we can reach it.
   fetch("https://api.github.com/repos/AsterrX/Driftwood-Isles/releases/latest").then(r => r.ok ? r.json() : null).then(rel => {
     if (!rel || !rel.assets) return;
