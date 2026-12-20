@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/logo.png">
   <link rel="preload" href="fonts/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -44,7 +44,7 @@
         <a class="sign big" id="get" href="#download">Download free</a>
         <a class="sign big ghost left" href="#trailer">Watch trailer</a>
       </div>
-      <p class="small" id="for">v3.3.0 &middot; Windows &amp; Mac &middot; free, no ads</p>
+      <p class="small" id="for">v3.3.1 &middot; Windows &amp; Mac &middot; free, no ads</p>
     </div>
     <div class="hero-phone" aria-hidden="true">
       <div class="phone tilt">
@@ -121,12 +121,12 @@
       <p>Hundreds of fish, from soggy boots to Mythic galaxy mantas. The bite mark shows how rare it is.</p>
     </article>
     <article class="card reveal">
-      <img src="img/snow.png" alt="Frostpine in the snow" loading="lazy">
+      <img src="img/sail.png" alt="Sailing a little boat across open sea" loading="lazy">
       <h3>Sail</h3>
       <p>Hop between islands, each with its own weather, music and people.</p>
     </article>
     <article class="card reveal">
-      <img src="img/lantern.png" alt="Lantern Isle at night" loading="lazy">
+      <img src="img/friends.png" alt="The friends panel: host a room or join with a code" loading="lazy">
       <h3>Together</h3>
       <p>Share a code and your friends sail in to fish beside you.</p>
     </article>
@@ -141,7 +141,7 @@
       <p>Eight legends hide in the seas. Cast beside the shadow and hold on.</p>
     </article>
     <article class="card reveal">
-      <img src="img/marsh.png" alt="Mossy Marsh" loading="lazy">
+      <img src="img/climb.png" alt="Climbing the snowy mountain path" loading="lazy">
       <h3>Wander</h3>
       <p>Climb mountains, sled back down, race boats and dig up treasure.</p>
     </article>
@@ -185,9 +185,9 @@
     <img class="lineup" src="img/bodies.png" alt="Nine anglers in different body types" loading="lazy">
     <h2>Set sail</h2>
     <div class="signs">
-      <a class="sign" data-os="win" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.3.0/DriftwoodIsles-3.3.0-Windows-Setup.exe">Windows</a>
-      <a class="sign left" data-os="mac" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.3.0/DriftwoodIsles-3.3.0-Mac-AppleSilicon.dmg">Mac <small>M chip</small></a>
-      <a class="sign" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.3.0/DriftwoodIsles-3.3.0-Mac-Intel.dmg">Mac <small>Intel</small></a>
+      <a class="sign" data-os="win" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.3.1/DriftwoodIsles-3.3.1-Windows-Setup.exe">Windows</a>
+      <a class="sign left" data-os="mac" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.3.1/DriftwoodIsles-3.3.1-Mac-AppleSilicon.dmg">Mac <small>M chip</small></a>
+      <a class="sign" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.3.1/DriftwoodIsles-3.3.1-Mac-Intel.dmg">Mac <small>Intel</small></a>
     </div>
     <p class="note">Free. Windows 10+ or macOS 14+. <a href="https://github.com/AsterrX/Driftwood-Isles/releases">All versions</a></p>
   </section>
@@ -203,7 +203,18 @@
   const ua = navigator.userAgent, get = document.getElementById("get"), say = document.getElementById("for");
   const pick = (os, label) => { const a = document.querySelector(`[data-os="${os}"]`); get.href = a.href; get.textContent = "Download for " + label; a.classList.add("yours"); };
   if (/Windows/.test(ua)) pick("win", "Windows");
-  else if (/Macintosh/.test(ua)) { pick("mac", "Mac"); say.innerHTML = 'v3.3.0 &middot; free, no ads &middot; <a href="#download">Older Intel Mac?</a>'; }
+  else if (/Macintosh/.test(ua)) { pick("mac", "Mac"); say.innerHTML = 'v3.3.1 &middot; free, no ads &middot; <a href="#download">Older Intel Mac?</a>'; }
+  // Links above are a fallback; the newest release on GitHub wins when we can reach it.
+  fetch("https://api.github.com/repos/AsterrX/Driftwood-Isles/releases/latest").then(r => r.ok ? r.json() : null).then(rel => {
+    if (!rel || !rel.assets) return;
+    const v = rel.tag_name.replace(/^v/, "");
+    document.querySelectorAll(".signs .sign").forEach(s => {
+      const end = s.href.replace(/.*DriftwoodIsles-[\d.]+/, ""), hit = rel.assets.find(x => x.name.endsWith(end));
+      if (hit) s.href = hit.browser_download_url;
+    });
+    const mine = document.querySelector(".sign.yours"); if (mine) get.href = mine.href;
+    say.innerHTML = say.innerHTML.replace(/v[\d.]+/, "v" + v);
+  }).catch(() => {});
 
   // Clips play only while on screen (and not at all for people who asked for less motion).
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
