@@ -37,7 +37,7 @@
 
   <div class="hero-inner">
     <div class="hero-copy">
-      <a class="update" href="#new"><b>New</b> 3.3 &middot; the Menacing update <span aria-hidden="true">&rarr;</span></a>
+      <a class="update" id="latest" href="https://github.com/AsterrX/Driftwood-Isles/releases/latest"><b>New</b> <span id="latest-name">3.4.1 &middot; Smoother Steps</span> <span aria-hidden="true">&rarr;</span></a>
       <h1><img class="logo" src="img/logo.png" alt="Driftwood Isles" width="600" height="220"></h1>
       <p class="tag">A cozy fishing adventure across a sea of tiny islands.<br>Until something huge circles your boat.</p>
       <div class="cta">
@@ -189,7 +189,7 @@
       <a class="sign left" data-os="mac" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.4.1/DriftwoodIsles-3.4.1-Mac-AppleSilicon.dmg">Mac <small>M chip</small></a>
       <a class="sign" href="https://github.com/AsterrX/Driftwood-Isles/releases/download/v3.4.1/DriftwoodIsles-3.4.1-Mac-Intel.dmg">Mac <small>Intel</small></a>
     </div>
-    <p class="note">Free. Windows 10+ or macOS 14+. From 3.4 on, the game updates itself. <a href="https://github.com/AsterrX/Driftwood-Isles/releases">All versions</a></p>
+    <p class="note"><span id="ver">Version 3.4.1</span>. Free. Windows 10+ or macOS 14+. From 3.4 on, the game updates itself. <a href="https://github.com/AsterrX/Driftwood-Isles/releases">All versions</a></p>
   </section>
 </main>
 
@@ -214,6 +214,11 @@
     });
     const mine = document.querySelector(".sign.yours"); if (mine) get.href = mine.href;
     say.innerHTML = say.innerHTML.replace(/v[\d.]+/, "v" + v);
+    // Release names look like "3.4.1 Smoother Steps" or "Driftwood Isles 3.3.0: Menacing"; keep just the nickname.
+    const nick = (rel.name || "").replace(/^.*?\d+\.\d+(\.\d+)?:?\s*/, "").trim();
+    document.getElementById("latest-name").textContent = nick ? v + " \u00b7 " + nick : v;
+    document.getElementById("latest").href = rel.html_url;
+    document.getElementById("ver").textContent = "Version " + v;
   }).catch(() => {});
 
   // Clips play only while on screen (and not at all for people who asked for less motion).
