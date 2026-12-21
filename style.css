@@ -240,13 +240,13 @@ main { background: var(--deep); padding: 0 0 calc(70 * var(--u)); }
 
 /* ---------------------------------------------------------------- clips */
 .clips { width: min(var(--wrap), calc(100% - calc(32 * var(--u)))); margin: calc(70 * var(--u)) auto 0; }
-.phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(22 * var(--u)); }
-.phones figure { margin: 0; transition: transform .2s steps(3); }
+.phones { --cols: 4; --gap: calc(22 * var(--u)); display: flex; flex-wrap: wrap; justify-content: center; gap: calc(36 * var(--u)) var(--gap); }
+.phones figure { margin: 0; width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); transition: transform .2s steps(3); }
 .phones figure:nth-child(odd) { transform: rotate(-1.5deg); }
 .phones figure:nth-child(even) { transform: rotate(1.5deg) translateY(calc(16 * var(--u))); }
 .phones figure:hover { transform: rotate(0) translateY(calc(-6 * var(--u))); }
 .clips .hint { text-align: center; color: var(--foam); font-family: "Silk", monospace; font-size: calc(12 * var(--u)); margin: calc(34 * var(--u)) 0 0; opacity: .8; }
-@media (max-width: 760px) { .phones { grid-template-columns: repeat(2, 1fr); gap: calc(16 * var(--u)); } }
+@media (max-width: 760px) { .phones { --cols: 2; --gap: calc(16 * var(--u)); } }
 
 /* ---------------------------------------------------------------- the game */
 .features { width: min(var(--wrap), calc(100% - calc(32 * var(--u)))); margin: calc(70 * var(--u)) auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(22 * var(--u)); }
